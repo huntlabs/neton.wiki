@@ -6,7 +6,7 @@
 4. [eureka](https://github.com/Netflix/eureka)(2.0 闭源)
 
 
-|   | Nacos | zookeeper | consul | Neton |
+|   | Nacos | zookeeper | consul | neton |
 | --- | --- | --- | --- | --- |
 | cap  | ap | cp  | ap |  cp |
 | 语言 |  java |  java |  go |  D |   
@@ -31,10 +31,11 @@
  
  |   | Nacos  | Neton |
 | --- | --- | --- |
-| 获取配置  | String getConfig(String dataId, String group, long timeoutMs) | string getConfig(string id) |
-| 监听配置  | void addListener(String dataId, String group, Listener listener) | void addListener(string confId, Listener listener) |
-| 删除监听  | void removeListener(String dataId, String group, Listener listener) | void removeListener(string confId, Listener ) |
-| 发布配置  | boolean publishConfig(String dataId, String group, String content) | bool publishConfig( string confId, string content) |
+| 初始化配置服务  | ConfigService configService = NacosFactory.createConfigService(properties); | ConfigService configService = NetonFactory.createConfigService(int ip, short port, string serviceId); |
+| 获取配置  | String getConfig(String dataId, String group, long timeoutMs) | string getConfig(string config, long timeoutMs) |
+| 监听配置  | void addListener(String dataId, String group, Listener listener) | void addListener(string config, Listener listener) |
+| 删除监听  | void removeListener(String dataId, String group, Listener listener) | void removeListener(string config, Listener ) |
+| 发布配置  | boolean publishConfig(String dataId, String group, String content) | bool publishConfig( string config, string content) |
 | 删除配置  | boolean removeConfig(String dataId, String group) | - |
 | 注册实例  | registerInstance(String serviceName, String ip, int port) | bool registerInstance(string serviceName , string addr , string data = string.init ) |
 | 注销实例  | void deregisterInstance(String serviceName, String ip, int port) | bool deregisterInstance(string serviceName , string addr)|
