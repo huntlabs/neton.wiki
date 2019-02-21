@@ -1,5 +1,5 @@
 
-### 主流服务注册发现框架
+### 主流服务注册中心框架
 1. [Nacos](https://nacos.io/zh-cn/docs/what-is-nacos.html)
 2. [zookeeper](http://zookeeper.apache.org/)
 3. [consul](https://www.consul.io/)
