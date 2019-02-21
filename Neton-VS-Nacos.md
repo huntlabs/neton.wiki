@@ -31,7 +31,8 @@
  
  |   | Nacos  | Neton |
 | --- | --- | --- |
-| 初始化配置服务  | ConfigService configService = NacosFactory.createConfigService(properties); | ConfigService configService = NetonFactory.createConfigService(int ip, short port, string projectId); |
+| 初始化配置  | Properties properties = new Properties(); | struct NetonOption { string ip; short port; string projectId; } |
+| 初始化服务  | ConfigService configService = NacosFactory.createConfigService(properties); | ConfigService configService = NetonFactory.createConfigService(NetonOption option); |
 | 获取配置  | String getConfig(String dataId, String group, long timeoutMs) | string getConfig(string config, long timeoutMs) |
 | 监听配置  | void addListener(String dataId, String group, Listener listener) | void addListener(string config, Listener listener) |
 | 删除监听  | void removeListener(String dataId, String group, Listener listener) | void removeListener(string config, Listener ) |
